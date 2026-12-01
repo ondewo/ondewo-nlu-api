@@ -2,6 +2,18 @@
 
 *****************
 
+## Release ONDEWO NLU API 7.8.0
+
+### New Features
+
+* [[OND236-120]](https://ondewo.atlassian.net/browse/OND236-120) `agent.proto`: `CreateAgentRequest` gains `skip_system_entities` (field 3, `bool`): `true` creates the system entity types (`sys.*`) without their predefined entities (e.g. the airports of `sys.airport`), which makes the creation considerably faster; types recognized without entities (e.g. `sys.date`, `sys.number`) work as before. Unset (`false`) keeps the current behaviour. The change is additive.
+
+### Improvements
+
+* [[OND236-120]](https://ondewo.atlassian.net/browse/OND236-120) The published documentation renders every file, service, message and enum description as whole paragraphs. protoc-gen-doc starts a new paragraph at every line break of these descriptions, so each description wrapped across source lines was published broken mid-sentence; each paragraph is now one source line. `make doc_rendering_check` guards it in the documentation workflow and in `make release`, and `make doc_rendering_fix` reflows a description. Comments only: the descriptors are unchanged, so every client stays wire-identical and only its doc comments change.
+
+*****************
+
 ## Release ONDEWO NLU API 7.7.0
 
 ### New Features
