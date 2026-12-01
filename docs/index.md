@@ -1082,6 +1082,7 @@ Request to create an agent
 | ----- | ---- | ----- | ----------- |
 | agent | [Agent](#ondewo.nlu.Agent) |  | The agent |
 | agent_view | [AgentView](#ondewo.nlu.AgentView) |  | Optional. Specify the view of the returned agent (sparse view by default) |
+| skip_system_entities | [bool](#bool) |  | Optional. If <code>true</code>, the system entity types (<code>sys.*</code>) are created without their predefined entities, which makes the creation considerably faster |
 
 
 
