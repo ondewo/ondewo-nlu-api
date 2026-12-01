@@ -2,6 +2,14 @@
 
 *****************
 
+## Release ONDEWO NLU API 7.8.0
+
+### New Features
+
+* [[OND236-120]](https://ondewo.atlassian.net/browse/OND236-120) `agent.proto`: `CreateAgentRequest` gains `skip_system_entities` (field 3, `bool`): `true` creates the system entity types (`sys.*`) without their predefined entities (e.g. the airports of `sys.airport`), which makes the creation considerably faster; types recognized without entities (e.g. `sys.date`, `sys.number`) work as before. Unset (`false`) keeps the current behaviour. The change is additive.
+
+*****************
+
 ## Release ONDEWO NLU API 7.7.0
 
 ### New Features
