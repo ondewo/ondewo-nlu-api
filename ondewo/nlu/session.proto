@@ -1454,6 +1454,11 @@ message LlmTelemetryReport {
     // <code>LlmModelUsage.base_url</code>, which carries one base URL per model, this lists every
     // distinct base URL in scope.
     repeated LlmBaseUrlUsage base_urls_used = 21;
+
+    // The AI Team node events of the turn, as the streaming DetectIntent reported them live (<code>LlmAgentNodeEvent</code>):
+    // a started and a completed or failed event per node run, nested nodes included. Kept with the turn's report so a
+    // client can replay the turn on the AI Team graph after the stream has ended. Empty for a turn no AI Team answered.
+    repeated LlmAgentNodeEvent agent_node_events = 22;
 }
 
 // Per-category native-safety aggregate across the LLM calls in scope.
