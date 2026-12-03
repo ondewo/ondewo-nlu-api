@@ -4658,9 +4658,7 @@ enum LlmAgentTeamRunStatus {
     LLM_AGENT_TEAM_RUN_STATUS_STOPPED = 3;
 }
 
-// One run of an LLM agent team (AI Team): one turn of a session that the team answered. Written by the server
-// when the turn's session step is stored and deleted with that step; read-only for clients. The events of the run
-// are read from the session step itself (<code>GetSession</code>), so a run is the index entry that finds them.
+// One run of an LLM agent team (AI Team): one turn of a session that the team answered. Written by the server when the turn's session step is stored and deleted with that step; read-only for clients. The events of the run are read from the session step itself (<code>GetSession</code>), so a run is the index entry that finds them.
 message LlmAgentTeamRun {
     // The resource name of the run.
     // Format: <pre><code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;/llmagentteamruns/&lt;run_uuid&gt;</code></pre>
@@ -4710,8 +4708,7 @@ message LlmAgentTeamRun {
     string created_by = 14;
 }
 
-// Narrows <code>ListLlmAgentTeamRunsRequest</code> to runs of interest. Every field is optional; an empty field
-// does not narrow the list.
+// Narrows <code>ListLlmAgentTeamRunsRequest</code> to runs of interest. Every field is optional; an empty field does not narrow the list.
 message LlmAgentTeamRunFilter {
     // Only runs of these <code>CcaiService</code> resource names.
     repeated string ccai_service_names = 1;
@@ -4772,8 +4769,7 @@ message GetLlmAgentTeamConfigSnapshotRequest {
     string config_hash = 2;
 }
 
-// An LLM agent team configuration as it was when a run was executed with it. Stored once per distinct
-// configuration of a project, the first time a team was built from it.
+// An LLM agent team configuration as it was when a run was executed with it. Stored once per distinct configuration of a project, the first time a team was built from it.
 message LlmAgentTeamConfigSnapshot {
     // SHA-256 (lower-case hex) of the canonical JSON of <code>llm_agent_team_config_snapshot_ccai_service_config</code>.
     string llm_agent_team_config_snapshot_config_hash = 1;
