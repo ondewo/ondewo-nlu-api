@@ -3537,6 +3537,10 @@
                       
                         <li><a href="#ondewo.nlu.Sessions.ListAudioFiles" class="title-badge method">ListAudioFiles</a></li>
                       
+                        <li><a href="#ondewo.nlu.Sessions.ListLlmAgentTeamRuns" class="title-badge method">ListLlmAgentTeamRuns</a></li>
+                      
+                        <li><a href="#ondewo.nlu.Sessions.GetLlmAgentTeamConfigSnapshot" class="title-badge method">GetLlmAgentTeamConfigSnapshot</a></li>
+                      
                       </ul>
                       
                     </li>
@@ -3700,6 +3704,10 @@
                       </li>
                     
                       <li>
+                        <a href="#ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest" class="title-badge message">GetLlmAgentTeamConfigSnapshotRequest</a>
+                      </li>
+                    
+                      <li>
                         <a href="#ondewo.nlu.GetSessionFeedbackRequest" class="title-badge message">GetSessionFeedbackRequest</a>
                       </li>
                     
@@ -3789,6 +3797,14 @@
                     
                       <li>
                         <a href="#ondewo.nlu.ListLanguageCodesResponse" class="title-badge message">ListLanguageCodesResponse</a>
+                      </li>
+                    
+                      <li>
+                        <a href="#ondewo.nlu.ListLlmAgentTeamRunsRequest" class="title-badge message">ListLlmAgentTeamRunsRequest</a>
+                      </li>
+                    
+                      <li>
+                        <a href="#ondewo.nlu.ListLlmAgentTeamRunsResponse" class="title-badge message">ListLlmAgentTeamRunsResponse</a>
                       </li>
                     
                       <li>
@@ -3909,6 +3925,18 @@
                     
                       <li>
                         <a href="#ondewo.nlu.LlmAgentNodeEvent" class="title-badge message">LlmAgentNodeEvent</a>
+                      </li>
+                    
+                      <li>
+                        <a href="#ondewo.nlu.LlmAgentTeamConfigSnapshot" class="title-badge message">LlmAgentTeamConfigSnapshot</a>
+                      </li>
+                    
+                      <li>
+                        <a href="#ondewo.nlu.LlmAgentTeamRun" class="title-badge message">LlmAgentTeamRun</a>
+                      </li>
+                    
+                      <li>
+                        <a href="#ondewo.nlu.LlmAgentTeamRunFilter" class="title-badge message">LlmAgentTeamRunFilter</a>
                       </li>
                     
                       <li>
@@ -4183,6 +4211,10 @@
                     
                       <li>
                         <a href="#ondewo.nlu.LlmAgentNodePhase" class="title-badge enum">LlmAgentNodePhase</a>
+                      </li>
+                    
+                      <li>
+                        <a href="#ondewo.nlu.LlmAgentTeamRunStatus" class="title-badge enum">LlmAgentTeamRunStatus</a>
                       </li>
                     
                       <li>
@@ -41011,6 +41043,20 @@ Returns details of the consolidated audio file.
           RPC to get a list audio files for a specific session.
 Retrieves a single audio file that combines all audio files associated with the specified session.
         
+          <h4 id="ondewo.nlu.Sessions.ListLlmAgentTeamRuns" class="title-badge method">ListLlmAgentTeamRuns</h4>
+
+          <pre>rpc ListLlmAgentTeamRuns (<a href="#ondewo.nlu.ListLlmAgentTeamRunsRequest">ListLlmAgentTeamRunsRequest</a>) returns (<a href="#ondewo.nlu.ListLlmAgentTeamRunsResponse">ListLlmAgentTeamRunsResponse)</a></pre>
+
+          Lists the runs of LLM agent teams (AI Teams) of an agent, newest first, narrowed by an
+LlmAgentTeamRunFilter. One run is one turn of a session that an LLM agent team answered.
+        
+          <h4 id="ondewo.nlu.Sessions.GetLlmAgentTeamConfigSnapshot" class="title-badge method">GetLlmAgentTeamConfigSnapshot</h4>
+
+          <pre>rpc GetLlmAgentTeamConfigSnapshot (<a href="#ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest">GetLlmAgentTeamConfigSnapshotRequest</a>) returns (<a href="#ondewo.nlu.LlmAgentTeamConfigSnapshot">LlmAgentTeamConfigSnapshot)</a></pre>
+
+          Returns the LLM agent team configuration a run was executed with, by the run's
+llm_agent_team_run_config_hash.
+        
 
         
           
@@ -41484,6 +41530,26 @@ Retrieves a single audio file that combines all audio files associated with the 
                 <td>POST</td>
                 <td>/v2/{session_id=projects/*/agent/sessions/*}:createSessionReview</td>
                 <td>*</td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>ListLlmAgentTeamRuns</td>
+                <td>GET</td>
+                <td>/v2/{parent=projects/*/agent}/llmagentteamruns</td>
+                <td></td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>GetLlmAgentTeamConfigSnapshot</td>
+                <td>GET</td>
+                <td>/v2/{parent=projects/*/agent}/llmagentteamconfigsnapshots/{config_hash}</td>
+                <td></td>
               </tr>
               
             
@@ -43318,6 +43384,38 @@ Format: <pre><code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid
 
         
       
+        <h3 id="ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest" class="title-badge message">GetLlmAgentTeamConfigSnapshotRequest</h3>
+        <p>Request to get the LLM agent team configuration a run was executed with.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>parent</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Required. The agent the run belongs to.
+Format: <pre><code>projects/&lt;project_uuid&gt;/agent</code></pre> </p></td>
+                </tr>
+              
+                <tr>
+                  <td>config_hash</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Required. The <code>llm_agent_team_run_config_hash</code> of the run. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
         <h3 id="ondewo.nlu.GetSessionFeedbackRequest" class="title-badge message">GetSessionFeedbackRequest</h3>
         <p>Request to fetch a single feedback by resource name.</p>
 
@@ -44256,6 +44354,87 @@ Format: <pre><code>projects/&lt;project_uuid&gt;/agent</code></pre> </p></td>
                   <td><a href="#string">string</a></td>
                   <td>repeated</td>
                   <td><p>The language_codes of the session </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="ondewo.nlu.ListLlmAgentTeamRunsRequest" class="title-badge message">ListLlmAgentTeamRunsRequest</h3>
+        <p>Request to list the runs of the LLM agent teams of an agent.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>parent</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Required. The agent whose runs are listed.
+Format: <pre><code>projects/&lt;project_uuid&gt;/agent</code></pre> </p></td>
+                </tr>
+              
+                <tr>
+                  <td>llm_agent_team_run_filter</td>
+                  <td><a href="#ondewo.nlu.LlmAgentTeamRunFilter">LlmAgentTeamRunFilter</a></td>
+                  <td></td>
+                  <td><p>Optional. Narrows the list. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>page_token</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Optional. The <code>next_page_token</code> of the previous response; empty for the first page.
+Format: <pre><code>current_index-&lt;index of the first run&gt;--page_size-&lt;runs per page&gt;</code></pre>
+e.g. <code>current_index-0--page_size-20</code> is the first page of 20 runs and
+<code>current_index-20--page_size-20</code> the second. The server caps the page size at 100. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>field_mask</td>
+                  <td><a href="#google.protobuf.FieldMask">google.protobuf.FieldMask</a></td>
+                  <td></td>
+                  <td><p>Optional. The mask to control which fields of each run get returned. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="ondewo.nlu.ListLlmAgentTeamRunsResponse" class="title-badge message">ListLlmAgentTeamRunsResponse</h3>
+        <p>A page of runs of LLM agent teams, newest first.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>llm_agent_team_runs</td>
+                  <td><a href="#ondewo.nlu.LlmAgentTeamRun">LlmAgentTeamRun</a></td>
+                  <td>repeated</td>
+                  <td><p>The runs of this page. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>next_page_token</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>The page token for the next page; empty when there are no more pages. No total is returned: counting
+every matching run on every page would cost a second query per page. </p></td>
                 </tr>
               
             </tbody>
@@ -45454,6 +45633,231 @@ Format: <pre><code>projects/&lt;project_uuid&gt;/agent</code></pre> </p></td>
                   <td><a href="#string">string</a></td>
                   <td></td>
                   <td><p>Populated only on <code>LLM_AGENT_NODE_PHASE_FAILED</code>; empty string otherwise. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="ondewo.nlu.LlmAgentTeamConfigSnapshot" class="title-badge message">LlmAgentTeamConfigSnapshot</h3>
+        <p>An LLM agent team configuration as it was when a run was executed with it. Stored once per distinct configuration of a project, the first time a team was built from it.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>llm_agent_team_config_snapshot_config_hash</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>SHA-256 (lower-case hex) of the canonical JSON of <code>llm_agent_team_config_snapshot_ccai_service_config</code>. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>llm_agent_team_config_snapshot_ccai_service_name</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Resource name of the <code>CcaiService</code> the configuration was first built for. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>llm_agent_team_config_snapshot_ccai_service_config</td>
+                  <td><a href="#google.protobuf.Struct">google.protobuf.Struct</a></td>
+                  <td></td>
+                  <td><p>The configuration, in the shape of <code>CcaiService.ccai_service_config</code>. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>created_at</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p>When the snapshot was stored. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="ondewo.nlu.LlmAgentTeamRun" class="title-badge message">LlmAgentTeamRun</h3>
+        <p>One run of an LLM agent team (AI Team): one turn of a session that the team answered. Written by the server when the turn's session step is stored and deleted with that step; read-only for clients. The events of the run are read from the session step itself (<code>GetSession</code>), so a run is the index entry that finds them.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>name</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>The resource name of the run.
+Format: <pre><code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;/llmagentteamruns/&lt;run_uuid&gt;</code></pre> </p></td>
+                </tr>
+              
+                <tr>
+                  <td>llm_agent_team_run_session_id</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>The session the run belongs to.
+Format: <pre><code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;</code></pre> </p></td>
+                </tr>
+              
+                <tr>
+                  <td>llm_agent_team_run_session_step_id</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>The session step of the turn the team answered; a replay of the run starts there.
+Format: <pre><code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;/sessionsteps/&lt;session_step_uuid&gt;</code></pre> </p></td>
+                </tr>
+              
+                <tr>
+                  <td>llm_agent_team_run_ccai_service_name</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Resource name of the <code>CcaiService</code> of the team that ran. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>llm_agent_team_run_ccai_service_display_name</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Display name of that <code>CcaiService</code> when the run was stored. A label only, never an identifier. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>llm_agent_team_run_language_code</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Language code of the turn, e.g. <code>en</code>. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>llm_agent_team_run_start_time</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p>When the team started on the turn. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>llm_agent_team_run_duration_in_s</td>
+                  <td><a href="#float">float</a></td>
+                  <td></td>
+                  <td><p>How long the team ran on the turn, in seconds. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>llm_agent_team_run_status</td>
+                  <td><a href="#ondewo.nlu.LlmAgentTeamRunStatus">LlmAgentTeamRunStatus</a></td>
+                  <td></td>
+                  <td><p>Outcome of the run. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>llm_agent_team_run_node_run_count</td>
+                  <td><a href="#int32">int32</a></td>
+                  <td></td>
+                  <td><p>Number of node runs of the team in the turn, nested nodes included. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>llm_agent_team_run_user_query_text</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>The text of the turn as the session step stores it, with secrets redacted and cut to a preview length. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>llm_agent_team_run_config_hash</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>SHA-256 (lower-case hex) of the canonical JSON of the team configuration the run was executed with. Two runs
+with the same hash ran the same configuration; <code>GetLlmAgentTeamConfigSnapshot</code> returns it. Empty
+when the configuration could not be hashed. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>created_at</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p>When the run was stored. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>created_by</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>The user whose turn the team answered. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="ondewo.nlu.LlmAgentTeamRunFilter" class="title-badge message">LlmAgentTeamRunFilter</h3>
+        <p>Narrows <code>ListLlmAgentTeamRunsRequest</code> to runs of interest. Every field is optional; an empty field does not narrow the list.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>ccai_service_names</td>
+                  <td><a href="#string">string</a></td>
+                  <td>repeated</td>
+                  <td><p>Only runs of these <code>CcaiService</code> resource names. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>session_ids</td>
+                  <td><a href="#string">string</a></td>
+                  <td>repeated</td>
+                  <td><p>Only runs of these sessions, at most 100.
+Format: <pre><code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;</code></pre> </p></td>
+                </tr>
+              
+                <tr>
+                  <td>statuses</td>
+                  <td><a href="#ondewo.nlu.LlmAgentTeamRunStatus">LlmAgentTeamRunStatus</a></td>
+                  <td>repeated</td>
+                  <td><p>Only runs with one of these outcomes. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>earliest</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p>Only runs started at or after this time. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>latest</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p>Only runs started at or before this time. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>language_codes</td>
+                  <td><a href="#string">string</a></td>
+                  <td>repeated</td>
+                  <td><p>Only runs in one of these language codes. </p></td>
                 </tr>
               
             </tbody>
@@ -47137,6 +47541,15 @@ which is the UPSTREAM framework's id (e.g. langchain). </p></td>
                   <td><p>Per-base-URL usage rollup. Populated for *_LLM_TOTAL_STATISTICS. Unlike
 <code>LlmModelUsage.base_url</code>, which carries one base URL per model, this lists every
 distinct base URL in scope. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>llm_agent_node_events</td>
+                  <td><a href="#ondewo.nlu.LlmAgentNodeEvent">LlmAgentNodeEvent</a></td>
+                  <td>repeated</td>
+                  <td><p>The AI Team node events of the turn, as the streaming DetectIntent reported them live (<code>LlmAgentNodeEvent</code>):
+a started and a completed or failed event per node run, nested nodes included. Kept with the turn's report so a
+client can replay the turn on the AI Team graph after the stream has ended. Empty for a turn no AI Team answered. </p></td>
                 </tr>
               
             </tbody>
@@ -50762,6 +51175,41 @@ synthesizer's word timings.</p></td>
                 <td>LLM_AGENT_NODE_PHASE_FAILED</td>
                 <td>3</td>
                 <td><p>The node raised an error.</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
+        <h3 id="ondewo.nlu.LlmAgentTeamRunStatus" class="title-badge enum">LlmAgentTeamRunStatus</h3>
+        <p>Outcome of one run of an LLM agent team (AI Team), reported by <code>LlmAgentTeamRun</code>.</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Name</td><td>Number</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>LLM_AGENT_TEAM_RUN_STATUS_UNSPECIFIED</td>
+                <td>0</td>
+                <td><p>Not set.</p></td>
+              </tr>
+            
+              <tr>
+                <td>LLM_AGENT_TEAM_RUN_STATUS_COMPLETED</td>
+                <td>1</td>
+                <td><p>The team answered the turn.</p></td>
+              </tr>
+            
+              <tr>
+                <td>LLM_AGENT_TEAM_RUN_STATUS_FAILED</td>
+                <td>2</td>
+                <td><p>A node of the team raised an error and the team handed on no answer.</p></td>
+              </tr>
+            
+              <tr>
+                <td>LLM_AGENT_TEAM_RUN_STATUS_STOPPED</td>
+                <td>3</td>
+                <td><p>The turn was cancelled or interrupted before the caller heard all of its answer.</p></td>
               </tr>
             
           </tbody>

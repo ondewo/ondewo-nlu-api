@@ -712,6 +712,7 @@
     - [GetFeedbackStatisticsTimeSeriesRequest](#ondewo.nlu.GetFeedbackStatisticsTimeSeriesRequest)
     - [GetFeedbackStatisticsTimeSeriesResponse](#ondewo.nlu.GetFeedbackStatisticsTimeSeriesResponse)
     - [GetLatestSessionReviewRequest](#ondewo.nlu.GetLatestSessionReviewRequest)
+    - [GetLlmAgentTeamConfigSnapshotRequest](#ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest)
     - [GetSessionFeedbackRequest](#ondewo.nlu.GetSessionFeedbackRequest)
     - [GetSessionRequest](#ondewo.nlu.GetSessionRequest)
     - [GetSessionReviewRequest](#ondewo.nlu.GetSessionReviewRequest)
@@ -735,6 +736,8 @@
     - [ListInputContextsResponse](#ondewo.nlu.ListInputContextsResponse)
     - [ListLanguageCodesOfAllSessionsRequest](#ondewo.nlu.ListLanguageCodesOfAllSessionsRequest)
     - [ListLanguageCodesResponse](#ondewo.nlu.ListLanguageCodesResponse)
+    - [ListLlmAgentTeamRunsRequest](#ondewo.nlu.ListLlmAgentTeamRunsRequest)
+    - [ListLlmAgentTeamRunsResponse](#ondewo.nlu.ListLlmAgentTeamRunsResponse)
     - [ListMatchedEntityTypesOfAllSessionsRequest](#ondewo.nlu.ListMatchedEntityTypesOfAllSessionsRequest)
     - [ListMatchedEntityTypesResponse](#ondewo.nlu.ListMatchedEntityTypesResponse)
     - [ListMatchedIntentsOfAllSessionsRequest](#ondewo.nlu.ListMatchedIntentsOfAllSessionsRequest)
@@ -765,6 +768,9 @@
     - [ListUserIdsOfAllSessionsRequest](#ondewo.nlu.ListUserIdsOfAllSessionsRequest)
     - [ListUserIdsResponse](#ondewo.nlu.ListUserIdsResponse)
     - [LlmAgentNodeEvent](#ondewo.nlu.LlmAgentNodeEvent)
+    - [LlmAgentTeamConfigSnapshot](#ondewo.nlu.LlmAgentTeamConfigSnapshot)
+    - [LlmAgentTeamRun](#ondewo.nlu.LlmAgentTeamRun)
+    - [LlmAgentTeamRunFilter](#ondewo.nlu.LlmAgentTeamRunFilter)
     - [LlmAgentUsage](#ondewo.nlu.LlmAgentUsage)
     - [LlmBaseUrlUsage](#ondewo.nlu.LlmBaseUrlUsage)
     - [LlmCacheStats](#ondewo.nlu.LlmCacheStats)
@@ -833,6 +839,7 @@
     - [FeedbackTimeGranularity](#ondewo.nlu.FeedbackTimeGranularity)
     - [HeardTextPrecision](#ondewo.nlu.HeardTextPrecision)
     - [LlmAgentNodePhase](#ondewo.nlu.LlmAgentNodePhase)
+    - [LlmAgentTeamRunStatus](#ondewo.nlu.LlmAgentTeamRunStatus)
     - [LlmSafetyLocation](#ondewo.nlu.LlmSafetyLocation)
     - [ReasoningEffort](#ondewo.nlu.ReasoningEffort)
     - [ResourceView](#ondewo.nlu.ResourceView)
@@ -13759,6 +13766,22 @@ This message is a request to get latest session review
 
 
 
+<a name="ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest"></a>
+
+### GetLlmAgentTeamConfigSnapshotRequest
+Request to get the LLM agent team configuration a run was executed with.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| parent | [string](#string) |  | Required. The agent the run belongs to. Format: <pre><code>projects/&lt;project_uuid&gt;/agent</code></pre> |
+| config_hash | [string](#string) |  | Required. The <code>llm_agent_team_run_config_hash</code> of the run. |
+
+
+
+
+
+
 <a name="ondewo.nlu.GetSessionFeedbackRequest"></a>
 
 ### GetSessionFeedbackRequest
@@ -14154,6 +14177,40 @@ This message is a response of listing session language_codes
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | language_codes | [string](#string) | repeated | The language_codes of the session |
+
+
+
+
+
+
+<a name="ondewo.nlu.ListLlmAgentTeamRunsRequest"></a>
+
+### ListLlmAgentTeamRunsRequest
+Request to list the runs of the LLM agent teams of an agent.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| parent | [string](#string) |  | Required. The agent whose runs are listed. Format: <pre><code>projects/&lt;project_uuid&gt;/agent</code></pre> |
+| llm_agent_team_run_filter | [LlmAgentTeamRunFilter](#ondewo.nlu.LlmAgentTeamRunFilter) |  | Optional. Narrows the list. |
+| page_token | [string](#string) |  | Optional. The <code>next_page_token</code> of the previous response; empty for the first page. Format: <pre><code>current_index-&lt;index of the first run&gt;--page_size-&lt;runs per page&gt;</code></pre> e.g. <code>current_index-0--page_size-20</code> is the first page of 20 runs and <code>current_index-20--page_size-20</code> the second. The server caps the page size at 100. |
+| field_mask | [google.protobuf.FieldMask](#google.protobuf.FieldMask) |  | Optional. The mask to control which fields of each run get returned. |
+
+
+
+
+
+
+<a name="ondewo.nlu.ListLlmAgentTeamRunsResponse"></a>
+
+### ListLlmAgentTeamRunsResponse
+A page of runs of LLM agent teams, newest first.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| llm_agent_team_runs | [LlmAgentTeamRun](#ondewo.nlu.LlmAgentTeamRun) | repeated | The runs of this page. |
+| next_page_token | [string](#string) |  | The page token for the next page; empty when there are no more pages. No total is returned: counting every matching run on every page would cost a second query per page. |
 
 
 
@@ -14691,6 +14748,72 @@ Emitted on a streaming DetectIntent when a node of an AI Team graph starts, comp
 
 
 
+<a name="ondewo.nlu.LlmAgentTeamConfigSnapshot"></a>
+
+### LlmAgentTeamConfigSnapshot
+An LLM agent team configuration as it was when a run was executed with it. Stored once per distinct configuration of a project, the first time a team was built from it.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| llm_agent_team_config_snapshot_config_hash | [string](#string) |  | SHA-256 (lower-case hex) of the canonical JSON of <code>llm_agent_team_config_snapshot_ccai_service_config</code>. |
+| llm_agent_team_config_snapshot_ccai_service_name | [string](#string) |  | Resource name of the <code>CcaiService</code> the configuration was first built for. |
+| llm_agent_team_config_snapshot_ccai_service_config | [google.protobuf.Struct](#google.protobuf.Struct) |  | The configuration, in the shape of <code>CcaiService.ccai_service_config</code>. |
+| created_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | When the snapshot was stored. |
+
+
+
+
+
+
+<a name="ondewo.nlu.LlmAgentTeamRun"></a>
+
+### LlmAgentTeamRun
+One run of an LLM agent team (AI Team): one turn of a session that the team answered. Written by the server when the turn's session step is stored and deleted with that step; read-only for clients. The events of the run are read from the session step itself (<code>GetSession</code>), so a run is the index entry that finds them.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| name | [string](#string) |  | The resource name of the run. Format: <pre><code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;/llmagentteamruns/&lt;run_uuid&gt;</code></pre> |
+| llm_agent_team_run_session_id | [string](#string) |  | The session the run belongs to. Format: <pre><code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;</code></pre> |
+| llm_agent_team_run_session_step_id | [string](#string) |  | The session step of the turn the team answered; a replay of the run starts there. Format: <pre><code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;/sessionsteps/&lt;session_step_uuid&gt;</code></pre> |
+| llm_agent_team_run_ccai_service_name | [string](#string) |  | Resource name of the <code>CcaiService</code> of the team that ran. |
+| llm_agent_team_run_ccai_service_display_name | [string](#string) |  | Display name of that <code>CcaiService</code> when the run was stored. A label only, never an identifier. |
+| llm_agent_team_run_language_code | [string](#string) |  | Language code of the turn, e.g. <code>en</code>. |
+| llm_agent_team_run_start_time | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | When the team started on the turn. |
+| llm_agent_team_run_duration_in_s | [float](#float) |  | How long the team ran on the turn, in seconds. |
+| llm_agent_team_run_status | [LlmAgentTeamRunStatus](#ondewo.nlu.LlmAgentTeamRunStatus) |  | Outcome of the run. |
+| llm_agent_team_run_node_run_count | [int32](#int32) |  | Number of node runs of the team in the turn, nested nodes included. |
+| llm_agent_team_run_user_query_text | [string](#string) |  | The text of the turn as the session step stores it, with secrets redacted and cut to a preview length. |
+| llm_agent_team_run_config_hash | [string](#string) |  | SHA-256 (lower-case hex) of the canonical JSON of the team configuration the run was executed with. Two runs with the same hash ran the same configuration; <code>GetLlmAgentTeamConfigSnapshot</code> returns it. Empty when the configuration could not be hashed. |
+| created_at | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | When the run was stored. |
+| created_by | [string](#string) |  | The user whose turn the team answered. |
+
+
+
+
+
+
+<a name="ondewo.nlu.LlmAgentTeamRunFilter"></a>
+
+### LlmAgentTeamRunFilter
+Narrows <code>ListLlmAgentTeamRunsRequest</code> to runs of interest. Every field is optional; an empty field does not narrow the list.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| ccai_service_names | [string](#string) | repeated | Only runs of these <code>CcaiService</code> resource names. |
+| session_ids | [string](#string) | repeated | Only runs of these sessions, at most 100. Format: <pre><code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;</code></pre> |
+| statuses | [LlmAgentTeamRunStatus](#ondewo.nlu.LlmAgentTeamRunStatus) | repeated | Only runs with one of these outcomes. |
+| earliest | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Only runs started at or after this time. |
+| latest | [google.protobuf.Timestamp](#google.protobuf.Timestamp) |  | Only runs started at or before this time. |
+| language_codes | [string](#string) | repeated | Only runs in one of these language codes. |
+
+
+
+
+
+
 <a name="ondewo.nlu.LlmAgentUsage"></a>
 
 ### LlmAgentUsage
@@ -15162,6 +15285,7 @@ Aggregated telemetry across all LLM calls in one DetectIntent turn, or across a 
 | tool_call_duration_seconds_total | [double](#double) |  | Scope-wide summed tool-call duration in seconds. |
 | safety_stats | [LlmSafetyStats](#ondewo.nlu.LlmSafetyStats) |  | Native safety aggregate (counts / rates / mean score). Populated for *_LLM_SAFETY and *_LLM_TOTAL_STATISTICS reports. |
 | base_urls_used | [LlmBaseUrlUsage](#ondewo.nlu.LlmBaseUrlUsage) | repeated | Per-base-URL usage rollup. Populated for *_LLM_TOTAL_STATISTICS. Unlike <code>LlmModelUsage.base_url</code>, which carries one base URL per model, this lists every distinct base URL in scope. |
+| llm_agent_node_events | [LlmAgentNodeEvent](#ondewo.nlu.LlmAgentNodeEvent) | repeated | The AI Team node events of the turn, as the streaming DetectIntent reported them live (<code>LlmAgentNodeEvent</code>): a started and a completed or failed event per node run, nested nodes included. Kept with the turn's report so a client can replay the turn on the AI Team graph after the stream has ended. Empty for a turn no AI Team answered. |
 
 
 
@@ -16213,6 +16337,20 @@ Lifecycle phase of an AI Team graph node, reported by <code>LlmAgentNodeEvent</c
 
 
 
+<a name="ondewo.nlu.LlmAgentTeamRunStatus"></a>
+
+### LlmAgentTeamRunStatus
+Outcome of one run of an LLM agent team (AI Team), reported by <code>LlmAgentTeamRun</code>.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| LLM_AGENT_TEAM_RUN_STATUS_UNSPECIFIED | 0 | Not set. |
+| LLM_AGENT_TEAM_RUN_STATUS_COMPLETED | 1 | The team answered the turn. |
+| LLM_AGENT_TEAM_RUN_STATUS_FAILED | 2 | A node of the team raised an error and the team handed on no answer. |
+| LLM_AGENT_TEAM_RUN_STATUS_STOPPED | 3 | The turn was cancelled or interrupted before the caller heard all of its answer. |
+
+
+
 <a name="ondewo.nlu.LlmSafetyLocation"></a>
 
 ### LlmSafetyLocation
@@ -16478,6 +16616,8 @@ A session represents an interaction with a user. You retrieve user input and pas
 | DeleteAudioFiles | [DeleteAudioFilesRequest](#ondewo.nlu.DeleteAudioFilesRequest) | [DeleteAudioFilesResponse](#ondewo.nlu.DeleteAudioFilesResponse) | RPC to delete specified audio files. Deletes audio files associated with specific sessions based on unique identifiers. Returns an empty response indicating the successful deletion of the specified audio files. |
 | GetAudioFileOfSession | [GetAudioFileOfSessionRequest](#ondewo.nlu.GetAudioFileOfSessionRequest) | [AudioFileResource](#ondewo.nlu.AudioFileResource) | RPC to get a consolidated audio file for a specific session. Retrieves a single audio file that combines all audio files associated with the specified session. Returns details of the consolidated audio file. |
 | ListAudioFiles | [ListAudioFilesRequest](#ondewo.nlu.ListAudioFilesRequest) | [ListAudioFilesResponse](#ondewo.nlu.ListAudioFilesResponse) | RPC to get a list audio files for a specific session. Retrieves a single audio file that combines all audio files associated with the specified session. |
+| ListLlmAgentTeamRuns | [ListLlmAgentTeamRunsRequest](#ondewo.nlu.ListLlmAgentTeamRunsRequest) | [ListLlmAgentTeamRunsResponse](#ondewo.nlu.ListLlmAgentTeamRunsResponse) | Lists the runs of LLM agent teams (AI Teams) of an agent, newest first, narrowed by an LlmAgentTeamRunFilter. One run is one turn of a session that an LLM agent team answered. |
+| GetLlmAgentTeamConfigSnapshot | [GetLlmAgentTeamConfigSnapshotRequest](#ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest) | [LlmAgentTeamConfigSnapshot](#ondewo.nlu.LlmAgentTeamConfigSnapshot) | Returns the LLM agent team configuration a run was executed with, by the run's llm_agent_team_run_config_hash. |
 
  <!-- end services -->
 
