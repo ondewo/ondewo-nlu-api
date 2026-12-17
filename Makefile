@@ -457,7 +457,7 @@ ondewo_unrelease: clone_devops_accounts run_unrelease_with_devops ## Unrelease w
 
 clone_devops_accounts: ## Clones devops-accounts repo
 	@if [ -d $(DEVOPS_ACCOUNT_GIT) ]; then rm -Rf $(DEVOPS_ACCOUNT_GIT); fi
-	git clone git@bitbucket.org:ondewo/${DEVOPS_ACCOUNT_GIT}.git
+	git clone git@ssh.bitbucket.org:ondewo/${DEVOPS_ACCOUNT_GIT}.git
 
 # On failure the clone of the credentials repo is removed as well, not only by ondewo_release /
 # ondewo_unrelease after a success.
