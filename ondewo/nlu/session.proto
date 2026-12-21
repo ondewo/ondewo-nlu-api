@@ -4656,14 +4656,15 @@ enum LlmAgentTeamRunStatus {
     // The team answered the turn.
     LLM_AGENT_TEAM_RUN_STATUS_COMPLETED = 1;
 
-    // A node of the team raised an error and the team handed on no answer.
+    // A node of the team raised an error and the team handed on no answer, or the turn raised an error after the team
+    // started. A run of such a turn has no session step.
     LLM_AGENT_TEAM_RUN_STATUS_FAILED = 2;
 
     // The turn was cancelled or interrupted before the caller heard all of its answer.
     LLM_AGENT_TEAM_RUN_STATUS_STOPPED = 3;
 }
 
-// One run of an LLM agent team (AI Team): one turn of a session that the team answered. Written by the server when the turn's session step is stored and deleted with that step; read-only for clients. The events of the run are read from the session step itself (<code>GetSession</code>), so a run is the index entry that finds them.
+// One run of an LLM agent team (AI Team): one turn of a session that the team answered. Written by the server when the turn's session step is stored, or on its own for a turn that raised an error before its step was stored, and deleted with its step or its session; read-only for clients. The events of the run are read from the session step itself (<code>GetSession</code>), so a run is the index entry that finds them.
 message LlmAgentTeamRun {
     // The resource name of the run.
     // Format: <pre><code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;/llmagentteamruns/&lt;run_uuid&gt;</code></pre>
@@ -4673,7 +4674,8 @@ message LlmAgentTeamRun {
     // Format: <pre><code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;</code></pre>
     string llm_agent_team_run_session_id = 2;
 
-    // The session step of the turn the team answered; a replay of the run starts there.
+    // The session step of the turn the team answered; a replay of the run starts there. Empty for a run of a turn that
+    // raised an error before its step was stored (<code>LLM_AGENT_TEAM_RUN_STATUS_FAILED</code>).
     // Format: <pre><code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;/sessionsteps/&lt;session_step_uuid&gt;</code></pre>
     string llm_agent_team_run_session_step_id = 3;
 
